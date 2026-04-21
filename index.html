@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Padharo Mhare Des ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            /* Royal Rajasthani Maroon & Gold Theme */
+            background: radial-gradient(circle at center, #4a0404 0%, #2b0202 100%);
+            color: #fceabb;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* Royal Ethnic Decorations */
+        /* ----------------------------------------------------------- */
+        .royal-border {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 15px solid transparent;
+            border-image: url('https://www.transparentpng.com/download/gold/golden-frame-transparent-background-3.png') 30 round;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.7;
+        }
+
+        /* Rotating Royal Mandalas */
+        .mandala-bg {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: url('https://www.transparentpng.com/download/mandala/gold-mandala-free-png-7.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.15;
+            z-index: -1;
+            animation: spin 60s linear infinite;
+        }
+
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Floating Fixed Message in Mahal center */
+        .palace-msg {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            font-family: 'Dancing Script', cursive;
+            color: #ffcc00;
+            font-size: 1.6rem;
+            text-align: center;
+            width: 80%;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        /* ----------------------------------------------------------- */
+
+        .content-wrapper {
+            width: 85%;
+            margin-top: 70px;
+            text-align: center;
+            padding-bottom: 120px;
+        }
+
+        .level-indicator {
+            font-size: 0.8rem;
+            color: #ffcc00;
+            letter-spacing: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2 { 
+            font-family: 'Cinzel', serif; 
+            color: #ffcc00; 
+            font-size: 2.2rem; 
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .message-area {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #fff;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        b { color: #ffcc00; text-shadow: 0 0 5px rgba(255, 204, 0, 0.5); }
+
+        /* Royal Button */
+        .bottom-nav {
+            position: fixed;
+            bottom: 35px;
+            width: 80%;
+            max-width: 350px;
+            z-index: 100;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #3e1b00;
+            border: 2px solid #5d4037;
+            padding: 18px;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .hidden { display: none !important; }
+
+        .rajasthani-item { font-size: 5rem; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        #final-deep-msg {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffcc00;
+            font-size: 0.95rem;
+            box-shadow: inset 0 0 10px rgba(255, 204, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="royal-border"></div>
+    <div class="mandala-bg" style="top: -100px; left: -100px;"></div>
+    <div class="mandala-bg" style="bottom: -100px; right: -100px;"></div>
+
+    <div class="palace-msg">I Love You Meri Biwi jii ❤️<br><small>Maharani of my heart</small></div>
+
+    <div class="content-wrapper">
+        <div class="level-indicator" id="lvl-text">Shagun 1 of 15</div>
+        <div id="main-ui">
+            <h2 id="title">Khamma Ghani Sa! 🙏</h2>
+            <div class="message-area" id="msg-text">
+                </div>
+            <div id="special-ui" class="hidden"></div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="btn" id="next-btn" onclick="nextStep()">Aage Badho Banna ✨</button>
+    </div>
+
+    <script>
+        let step = 0;
+        const total = 15;
+
+        const content = [
+            { t: "Padharo Mhare Dil Mein! 🙏", d: "**Meri jaan** ✨, aap is dil ki asli rani hain. Pata hai, aapko Rajasthani look aur weddings bahut pasand hai na? Isliye aaj ka ye mahal sirf aapke liye sajaya gaya hai. **Mera baccha** 🧸, chaliye mere saath is royal safar par." },
+            { t: "Meri Parvati Jii 🙏", d: "**Meri Parvati jii** 🙏, jab aap Rajasthani 'Poshak' pehnengi na, toh kasam se Rajasthan ki dhoop bhi aapke noor ke aage fiki pad jayegi. Aapka wo 'Borla' aur 'Nath' aapke chehre par chaand lagayenge. **Meri Radha** 🌸." },
+            { t: "The Royal Maharani 👑", d: "**Meri Nanhi Princess** 👑, bhale hi aap Rajasthani nahi ho, par mere dil ke mahal ki aap hi sabse badi 'Maharani' ho. Aapki ye **pretty** smile dekh kar aisa lagta hai jaise koi utsav shuru ho gaya ho. **Meri gudiya** 🎀. ✨" },
+            { t: "Jodhpur Ki Mithaas 🍬", d: "**Meri Rasmalai** 🍬, jaise Jodhpur ki mithaas mashhoor hai, waise hi aapki har ek baat mere dil mein mishri ghol deti hai. Aap mere jeevan ka sabse meetha 'Ghevar' ho! **Meri sweetheart** 🍭. ❤️" },
+            { t: "Future Biwi 💍", d: "Suno **meri Biwi** 💍, main hamesha imagine karta hoon hum dono ko ek purane kile mein, jahan lok-geet baj rahe ho aur aap mere saath kadam se kadam mila kar chal rahi ho. **Meri jaan** ✨. 💍💎" },
+            { t: "Wedding Vibes ✨", d: "Aapko shaadi ke functions pasand hain na? 🎂 **Mera baccha** 🧸, 10th May aane tak main har din ko ek tyohar ki tarah celebrate karunga sirf aapke liye. **Meri baby** ❤️, Advance Happy Birthday! ✨" },
+            { t: "Angry Parvati 😡🙏", d: "Oho, **meri Angry Parvati** 🙏! Ab maan bhi jao, dekho 'Banna' (main) kab se aapka intezar kar raha hai. Aapka gussa bhi ekdam 'Rajputi' hai—bahut tez par utna hi pyara! **Meri natkhat Radha** 🍭. 🙏" },
+            { t: "Meri Gudiya 🎀", d: "**Meri gudiya** 🎀, aap itni masoom ho ki mera mann karta hai aapko har buri nazar se bacha kar apne is mahal mein chupa loon. Aap meri sabse badi khushi ho **meri Nanhi Princess** 👑." },
+            { t: "Anant Vachan 🤝", d: "**Meri Biwi** 💍, jaise Rajasthan ke kile sadiyon se khade hain, waise hi mera pyaar aapke liye hamesha mazboot rahega. Main aapka haath kabhi nahi chhodunga. I Love You infinitely **meri jaan** ✨." },
+            { t: "Jadau Gehna 💎", d: "**Meri Radha** 🌸, aap mere liye kisi keemti 'Jadau' haar se bhi zyada precious ho. Maine bahut mannaton ke baad aap jaisi rani paayi hai. **Mera baccha** 🧸, aap meri duniya ho. ✨💖" },
+            { t: "Rajasthan Ki Shaan 😍", d: "**Aap** itni **pretty** hain ki Rajasthan ki har 'Painting' aapki khubsurti ke samne adhuri hai. Aapke chehre ka tej hamesha aise hi chamakta rahe. **Meri Rasmalai** 🍬, hamesha muskurana. 🥰" },
+            { t: "Utsav Ki Taiyari ⏳", d: "10th May is almost here! 🎂 **Meri baby** ❤️, main bahut excited hoon us din ke liye jab hum aapka birthday poore royal style mein celebrate karenge. Dil sirf aapka naam japta hai. 🎈✨" },
+            { t: "Natkhat Radha 🍭", d: "**Meri natkhat Radha** 🍭, aapki ye choti-choti shararatein hi mere mahal ki rounak hain. Hamesha aise hi khilti rahiye **meri Parvati jii** 🙏. ✨" },
+            { t: "Royal Shagun 💎", d: "**Meri Biwi** 💍, ab hum aakhri padao par hain. Is 'Royal Diamond' ko touch kijiye aur apni 'Banna' ka sandesh suniye... **meri jaan** ✨...", showItem: "💎" },
+            { t: "Amar Prem 🏰", d: "Touch the Golden Heart for the Biggest Royal Surprise...", showHeart: "💛" }
+        ];
+
+        function nextStep() {
+            if (step < total - 1) {
+                step++;
+                update();
+            }
+        }
+
+        function update() {
+            const cur = content[step];
+            document.getElementById('lvl-text').innerText = `Shagun ${step + 1} of 15`;
+            document.getElementById('title').innerText = cur.t;
+            const msgArea = document.getElementById('msg-text');
+            const specialUi = document.getElementById('special-ui');
+            const btn = document.getElementById('next-btn');
+
+            msgArea.innerHTML = cur.d.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+            if(cur.showItem || cur.showHeart) {
+                specialUi.classList.remove('hidden');
+                specialUi.innerHTML = `<div class="rajasthani-item" onclick="trigger()">${cur.showItem || cur.showHeart}</div>`;
+                btn.classList.add('hidden');
+                msgArea.classList.add('hidden');
+            } else {
+                specialUi.classList.add('hidden');
+                btn.classList.remove('hidden');
+                msgArea.classList.remove('hidden');
+            }
+        }
+
+        function trigger() {
+            if(step === 14) finale();
+            else nextStep();
+        }
+
+        function finale() {
+            document.getElementById('special-ui').innerHTML = "";
+            const msgArea = document.getElementById('msg-text');
+            msgArea.classList.remove('hidden');
+            msgArea.innerHTML = `<div id="final-deep-msg"></div>`;
+            document.getElementById('title').innerText = "Shubh Janamdin Advance! 👑🎂";
+            
+            const text = "Mera **Baccha** 🧸, **meri jaan** ✨, **meri Radha** 🌸, **meri Parvati jii** 🙏, **meri Angry Parvati** 😡, **meri natkhat Radha** 🍭, **meri Nanhi Princess** 👑, **meri gudiya** 🎀... aur meri sabse pyari **Biwi** ❤️!\n\nAaj ka ye surprise ekdam 'Open Mahal' ki tarah hai, jahan sirf hum dono hain. Mujhe pata hai aapko Rajasthani culture aur shaadiyan pasand hain, isliye maine isse ek royal darbar ki tarah sajaya hai. 💎\n\n10th May ka intezar mujhe pal-pal hai. **Aap** mere liye duniya ki sabse **pretty** ladki ho, aur mera dil hamesha aapke liye hi dhadakta hai. 🌌\n\nMain promise karta hoon ki hamara ye rishta Rajasthan ke kilon se bhi zyada mazboot aur purana rahega. Advance Happy Birthday **Meri Jaan**! ✨ Ab dekhiye, poora mahal aapke swagat mein jhoom raha hai... ❤️👑✨🎆";
+
+            let i = 0;
+            const target = document.getElementById('final-deep-msg');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i).replace('\n', '<br>');
+                    i++;
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    setTimeout(type, 35);
+                } else {
+                    celebration();
+                }
+            }
+            type();
+        }
+
+        function celebration() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.style.position = 'fixed';
+                e.style.zIndex = "1000";
+                e.innerHTML = ['👑','💍','🌸','💛','🏮','💎','🧸','💃'][Math.floor(Math.random()*8)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.top = '100vh';
+                e.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                e.style.transition = 'all 4s linear';
+                document.body.appendChild(e);
+                setTimeout(() => {
+                    e.style.transform = `translateY(-120vh) rotate(${Math.random()*360}deg)`;
+                    e.style.opacity = '0';
+                }, 50);
+                setTimeout(() => e.remove(), 4000);
+            }, 150);
+        }
+
+        update();
+    </script>
+</body>
+</html>
